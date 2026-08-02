@@ -56,8 +56,10 @@ export class DeckView {
     // Populate layout
     const rootFolder = this.getRootFolder();
 
-    this.createDefaultDeck(rootFolder, "Standard");
-    this.createDefaultDeck(rootFolder, "Tarot");
+    if (!this.view.settings.disableDefaultDecks) {
+      this.createDefaultDeck(rootFolder, "Standard");
+      this.createDefaultDeck(rootFolder, "Tarot");
+    }
 
     if (rootFolder) {
       this.createCustomDecks(rootFolder);

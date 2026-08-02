@@ -24,6 +24,7 @@ export interface SoloToolkitSettings {
   customTableRoot: string;
   customDeckRoot: string;
   disableDefaultWords: boolean;
+  disableDefaultDecks: boolean;
   deckJokers: boolean;
   deckFlip: boolean;
   deckTarot: boolean; // obsolete
@@ -54,6 +55,7 @@ export const DEFAULT_SETTINGS: SoloToolkitSettings = {
   customTableRoot: "Tables",
   customDeckRoot: "Decks",
   disableDefaultWords: false,
+  disableDefaultDecks: false,
   deckJokers: false,
   deckFlip: true,
   deckTarot: true, // deprecated
@@ -159,6 +161,20 @@ export class SoloToolkitSettingTab extends PluginSettingTab {
           .setValue(this.plugin.settings.customDeckRoot)
           .onChange(async (value) => {
             this.plugin.settings.customDeckRoot = normalizePath(value);
+            await this.plugin.saveSettings();
+          }),
+      );
+
+    new Setting(containerEl)
+      .setName("Hide default decks")
+      .setDesc(
+        "Make sure to add your own custom decks to the folder specified in the above option",
+      )
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.settings.disableDefaultDecks)
+          .onChange(async (value) => {
+            this.plugin.settings.disableDefaultDecks = value;
             await this.plugin.saveSettings();
           }),
       );
