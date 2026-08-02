@@ -21,7 +21,7 @@ const tabLabels = {
   dice: "Dice",
   deck: "Deck",
   oracle: "Oracle",
-  word: "Ideas",
+  word: "Tables",
 };
 
 export class SoloToolkitView extends ItemView {
