@@ -2,6 +2,8 @@
 
 A plugin for Obsidian (https://obsidian.md) that adds helpful features for playing TTRPGs. Its features are mainly geared towards solo gameplay using a GM emulator.
 
+**This project is a fork of [Solo RPG Toolkit by Alex Kurowski](https://github.com/alexkurowski/solo-toolkit)**. It adds additional features and customizations while remaining compatible with the original project where possible.
+
 ## Features
 
 ### Dice roller
@@ -127,15 +129,60 @@ Wounds ` ` `1`
 Stress `  ` `2`
 ```
 
+## Fork repository layout
+
+### Branches
+- The `main` branch remains in sync with the original extension to easily pull in new changes.
+- The `custom` branch contains all customizations. It will **never** merge into `main`. Releases are based off this branch.
+- Individual feature branches may be created for pull requests to the original repository, or to develop a feature in isolation before merging into `custom`.
+
+### Versioning
+The version number for this custom fork is composed of:
+
+- The version of the original project that this fork is based on
+- A `-custom` suffix identifying this as a fork release
+- The fork release number
+- An optional patch number for small fixes to that fork release
+
+The format is:
+
+```
+<original-version>-custom.<fork-release>[.<patch>]
+```
+
+For example:
+
+```
+0.7.15-custom.3.2
+```
+
+refers to:
+
+* The third release of this custom fork
+* The second patch release of that fork version
+* Including all features and changes from version `0.7.15` of the original extension
+
+The next release could be:
+- `0.7.15-custom.3.3` for a small patch
+- `0.7.15-custom.4` for a new fork release adding new features
+- `0.7.16-custom.4` for a new fork release incorporating changes from the original repository.
+	- This may or may not include additional customizations, as detailed in the release notes.
+
 ## Installation
 
 ### From GitHub Release
 
-Download solo-rpg-toolkit.zip from the latest release, and extract the plugin folder into your vault's plugins folder: `<path-to-vault>/.obsidian/plugins/`.
+Download solo-rpg-toolkit-custom.zip from the latest release, and extract the plugin folder into your vault's plugins folder: `<path-to-vault>/.obsidian/plugins/`.
 
 Note that `.obsidian` folder in your vault may be hidden on Linux and MacOS.
 
 ### From source
+
+First, ensure you are on the `custom` branch by running the following command:
+
+```
+git checkout custom
+```
 
 You'll need at least node-18 to be installed on your machine. Run the following commands while inside the source folder:
 
@@ -145,16 +192,24 @@ npm run build
 npm run deploy
 ```
 
-You will find a newly generated plugin folder `solo-rpg-toolkit` inside folder `dist`. Move the `solo-rpg-toolkit` plugin folder into your vault's plugins folder: `<path-to-vault>/.obsidian/plugins/`.
+You will find a newly generated plugin folder `solo-rpg-toolkit-custom` inside folder `dist`. Move the `solo-rpg-toolkit-custom` plugin folder into your vault's plugins folder: `<path-to-vault>/.obsidian/plugins/`.
 
 Note that `.obsidian` folder in your vault may be hidden on Linux and MacOS.
 
 ### Updating
 
-Simply replace `<path-to-vault>/.obsidian/plugins/solo-rpg-toolkit` folder with a new one.
+Simply replace `<path-to-vault>/.obsidian/plugins/solo-rpg-toolkit-custom` folder with a new one.
 
-Note that plugin settings are stored in the file `<path-to-vault>/.obsidian/plugins/solo-rpg-toolkit/data.json`. You may want to keep it after updating to a newer version.
+Note that plugin settings are stored in the file `<path-to-vault>/.obsidian/plugins/solo-rpg-toolkit-custom/data.json`. You may want to keep it after updating to a newer version.
+
+### Retaining original settings
+
+This plugin keeps track of its own settings. Changing the original extension's settings will not affect this custom version, and vice versa.
+
+If you've used the original extension prior to installing this custom version and would like to retain your settings, simply copy over the file `data.json` from `<path-to-vault>/.obsidian/plugins/solo-rpg-toolkit/` to `<path-to-vault>/.obsidian/plugins/solo-rpg-toolkit-custom/`, replacing the file in the destination if it already exists.
 
 ## Feature and content requests
 
-If you have an idea for a new feature or new content, feel free to create an "issue" on github or reach me at kurowski.dev@gmail.com!
+For bug reports or feature requests for **this custom version**, please create an issue on the GitHub page.
+
+Ideas or bugs relating to **the base extension** should be reported on [the original extension's GitHub page](https://github.com/alexkurowski/solo-toolkit) instead.

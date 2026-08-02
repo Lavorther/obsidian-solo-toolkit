@@ -1,18 +1,18 @@
 {
-  "name": "alexkurowski/solo-toolkit",
-  "version": "0.7.15",
-  "description": "Solo RPG toolkit for Obsidian (https://obsidian.md)",
+  "name": "Lavorther/solo-toolkit",
+  "version": "0.7.15-custom.0",
+  "description": "Solo RPG toolkit for Obsidian (https://obsidian.md). Based on the original extension by Alex Kurowski.",
   "main": "./dist/api.js",
   "scripts": {
     "dev": "node esbuild.config.mjs watch",
     "build": "tsc --noEmit -skipLibCheck && node esbuild.config.mjs",
-    "deploy": "rm -rf ./dist/solo-rpg-toolkit && mkdir -p dist/solo-rpg-toolkit && cp dist/main.js dist/solo-rpg-toolkit && cp dist/styles.css dist/solo-rpg-toolkit && cp manifest.json dist/solo-rpg-toolkit",
+    "deploy": "rm -rf ./dist/solo-rpg-toolkit-custom && mkdir -p dist/solo-rpg-toolkit-custom && cp dist/main.js dist/solo-rpg-toolkit-custom && cp dist/styles.css dist/solo-rpg-toolkit-custom && cp manifest.json dist/solo-rpg-toolkit-custom",
     "lint": "tsc --noEmit && eslint ./src",
     "version": "ruby tasks/version.rb",
     "release": "ruby tasks/release.rb"
   },
   "keywords": [],
-  "author": "Alex Kurowski",
+  "author": "Lavorther",
   "license": "MIT",
   "devDependencies": {
     "@codemirror/language": "^6.10.1",

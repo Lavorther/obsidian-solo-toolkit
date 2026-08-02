@@ -1,10 +1,10 @@
 {
-    "id": "solo-rpg-toolkit",
-    "name": "Solo RPG Toolkit",
-    "version": "0.7.15",
+    "id": "solo-rpg-toolkit-custom",
+    "name": "Solo RPG Toolkit – Custom",
+    "version": "0.7.15-custom.0",
     "minAppVersion": "1.5.11",
-    "description": "Random generator tools geared towards solo TTRPG gameplay",
-    "author": "Alex Kurowski",
-    "authorUrl": "https://github.com/alexkurowski",
+    "description": "Random generator tools geared towards solo TTRPG gameplay. Based on the original extension by Alex Kurowski.",
+    "author": "Lavorther",
+    "authorUrl": "https://github.com/lavorther",
     "isDesktopOnly": false
 }
